@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Custom theme using Tailwind CSS v4 @theme */
+@theme {
+    --color-primary: #ff4d6d;
+    --color-secondary: #7c3aed;
+    --color-dark: #0f0f23;
+    --color-dark-lighter: #1a1a2e;
+    --color-card: rgba(255, 255, 255, 0.05);
+    --color-card-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Base styles */
+html,
+body {
+    @apply h-full m-0 p-0;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    @apply bg-dark text-white;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    min-height: 100vh;
+}
+
+/* Floating hearts animation */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+        opacity: 1;
+    }
+}
+
+.floating-heart {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Circular progress animation */
+@keyframes progress-fill {
+    from {
+        stroke-dasharray: 0, 283;
+    }
+}
+
+.animate-progress {
+    animation: progress-fill 1s ease-out forwards;
+}
